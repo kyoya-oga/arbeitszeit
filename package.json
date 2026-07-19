@@ -1,0 +1,99 @@
+{
+  "name": "arbeitszeit",
+  "displayName": "Arbeitszeit",
+  "description": "Redmineへの工数記録に特化したVS Code / Cursor拡張",
+  "version": "0.1.0",
+  "publisher": "arbeitszeit",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "redmineTime.setApiKey",
+        "title": "Redmine: APIキーを設定"
+      },
+      {
+        "command": "redmineTime.logTime",
+        "title": "Redmine: 工数を記録"
+      }
+    ],
+    "configuration": {
+      "title": "Arbeitszeit",
+      "properties": {
+        "redmineTime.url": {
+          "type": "string",
+          "default": "",
+          "description": "RedmineのベースURL（例: https://redmine.example.com）"
+        },
+        "redmineTime.defaultActivityId": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "default": null,
+          "description": "デフォルトの作業分類ID。設定すると「Redmine: 工数を記録」での作業分類の選択を毎回スキップします。IDは Redmine 管理画面の「作業分類（時間トラッキング）」から確認できます。"
+        },
+        "redmineTime.dailyTargetHours": {
+          "type": "number",
+          "default": 8,
+          "minimum": 0,
+          "description": "1日の目標稼働時間（h）。時短勤務・半休の日はここを変更してください。"
+        },
+        "redmineTime.clickAction": {
+          "type": "string",
+          "enum": [
+            "quickPick",
+            "panel"
+          ],
+          "enumDescriptions": [
+            "コマンドパレットと同じQuickPickフローを開く",
+            "サイドバーの工数記録パネルを開く"
+          ],
+          "default": "panel",
+          "description": "ステータスバーの表示をクリックしたときの動作"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "arbeitszeit",
+          "title": "Arbeitszeit",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "arbeitszeit": [
+        {
+          "type": "webview",
+          "id": "redmineTime.panel",
+          "name": "今日の工数"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "compile": "npm run check-types && node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "vscode:prepublish": "npm run check-types && node esbuild.js --production",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  }
+}

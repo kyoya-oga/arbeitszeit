@@ -1,0 +1,433 @@
+/* Redmine工数記録パネル.dc.html のデザインをVS Code Webview用に移植したスタイル。
+   フェイクのvscode-*変数は定義しない。実Webviewホストが本物の値を注入する。 */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--vscode-foreground);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+}
+
+a {
+  color: var(--vscode-textLink-foreground);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--vscode-textLink-activeForeground);
+  text-decoration: underline;
+}
+
+.az-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.az-spacer {
+  flex: 1;
+}
+
+.az-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--vscode-descriptionForeground);
+}
+
+.az-empty {
+  padding: 16px 12px;
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground);
+}
+
+.az-error {
+  color: var(--vscode-errorForeground);
+  font-size: 11px;
+}
+
+.az-banner-error {
+  padding: 6px 12px;
+}
+
+/* header */
+.az-header {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.az-header-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.az-date {
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground);
+}
+.az-icon-btn {
+  margin: 0;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: var(--vscode-descriptionForeground);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.az-icon-btn:hover {
+  color: var(--vscode-foreground);
+  background: var(--vscode-toolbar-hoverBackground);
+}
+.az-icon-btn:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: 1px;
+}
+.az-total-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.az-total {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.az-goal {
+  font-size: 13px;
+  color: var(--vscode-descriptionForeground);
+}
+.az-remain {
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground);
+}
+.az-done {
+  font-size: 11px;
+  color: var(--vscode-testing-iconPassed);
+}
+.az-progress {
+  height: 3px;
+  background: var(--vscode-widget-border);
+  border-radius: 1.5px;
+  overflow: hidden;
+}
+.az-progress-bar {
+  height: 100%;
+  background: var(--vscode-progressBar-background);
+  transition: width 0.3s;
+}
+
+/* sections / rows */
+.az-section {
+  border-top: 1px solid var(--vscode-sideBarSectionHeader-border);
+}
+.az-section-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 12px 2px;
+}
+.az-branch-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  font-family: var(--vscode-editor-font-family);
+  font-size: 10px;
+  color: var(--vscode-descriptionForeground);
+}
+.az-group-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--vscode-descriptionForeground);
+  padding: 10px 12px 2px;
+}
+
+.az-row-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 4px 12px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.az-row-btn:hover {
+  background: var(--vscode-list-hoverBackground);
+}
+.az-row-btn:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+.az-branch-row {
+  background: var(--vscode-list-inactiveSelectionBackground);
+  padding: 5px 12px;
+}
+.az-row-top {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  min-width: 0;
+}
+.az-row-num {
+  flex: none;
+  color: var(--vscode-descriptionForeground);
+}
+.az-row-subject {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.az-row-project {
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* form */
+.az-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px 10px;
+  border-top: 1px solid var(--vscode-sideBarSectionHeader-border);
+  border-bottom: 1px solid var(--vscode-sideBarSectionHeader-border);
+  background: var(--vscode-editorWidget-background);
+}
+.az-form-row {
+  display: flex;
+  gap: 6px;
+}
+.az-input,
+.az-select,
+.az-textarea {
+  border-radius: 2px;
+  font: inherit;
+  font-size: 12px;
+}
+.az-input {
+  width: 110px;
+  flex: none;
+  padding: 3px 6px;
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border);
+}
+.az-input.az-input-wide {
+  width: 100%;
+}
+.az-input:focus {
+  border-color: var(--vscode-focusBorder);
+  outline: none;
+}
+.az-select {
+  flex: 1;
+  min-width: 0;
+  padding: 3px 4px;
+  background: var(--vscode-dropdown-background);
+  color: var(--vscode-dropdown-foreground);
+  border: 1px solid var(--vscode-dropdown-border);
+}
+.az-select:focus {
+  border-color: var(--vscode-focusBorder);
+  outline: none;
+}
+.az-hint {
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground);
+}
+.az-textarea {
+  resize: none;
+  width: 100%;
+  padding: 3px 6px;
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border);
+  line-height: 1.5;
+  font-family: inherit;
+}
+.az-textarea:focus {
+  border-color: var(--vscode-focusBorder);
+  outline: none;
+}
+.az-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.az-remain-count {
+  font-size: 10px;
+  color: var(--vscode-descriptionForeground);
+}
+.az-btn,
+.az-btn-primary {
+  border-radius: 2px;
+  border: none;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.az-btn {
+  padding: 3px 10px;
+  background: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+}
+.az-btn:hover {
+  background: var(--vscode-button-secondaryHoverBackground);
+}
+.az-btn-primary {
+  padding: 3px 14px;
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+.az-btn-primary:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+.az-btn:focus-visible,
+.az-btn-primary:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: 1px;
+}
+.az-btn:disabled,
+.az-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* direct entry */
+.az-direct {
+  padding-bottom: 4px;
+}
+.az-direct-input-wrap {
+  padding: 0 12px;
+}
+.az-loading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 2px 2px;
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground);
+}
+.az-spinner {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  border: 1.5px solid var(--vscode-descriptionForeground);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: az-spin 0.8s linear infinite;
+}
+@keyframes az-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.az-direct-error {
+  padding: 6px 2px 2px;
+}
+.az-preview-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-top: 6px;
+  padding: 5px 8px;
+  background: transparent;
+  border: 1px solid var(--vscode-widget-border);
+  border-radius: 2px;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.az-preview-btn:hover {
+  background: var(--vscode-list-hoverBackground);
+  border-color: var(--vscode-focusBorder);
+}
+.az-preview-btn:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+.az-preview-bottom {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground);
+}
+.az-confirmed {
+  padding: 8px 12px 2px;
+}
+.az-confirmed-top {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  min-width: 0;
+  font-size: 12px;
+}
+
+/* today entries */
+.az-entries {
+  margin-top: 8px;
+  padding-bottom: 8px;
+}
+.az-entries-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px 4px;
+}
+.az-badge {
+  font-size: 10px;
+  line-height: 15px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--vscode-badge-background);
+  color: var(--vscode-badge-foreground);
+}
+.az-entry {
+  padding: 3px 12px;
+}
+.az-entry-top {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  min-width: 0;
+  font-size: 12px;
+}
+.az-entry-hours {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.az-entry-sub {
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* footer */
+.az-footer {
+  padding: 8px 12px;
+  border-top: 1px solid var(--vscode-sideBarSectionHeader-border);
+}
+.az-footer a {
+  font-size: 11px;
+}
